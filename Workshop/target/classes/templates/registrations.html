@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+    </style>
+    <title>My Registrations</title>
+</head>
+<body>
+
+<p style="color:red;" th:if="${error}" th:text="${error}"></p>
+
+<h3>Register for Workshop</h3>
+
+<form action="/register-workshop" method="post">
+    <input type="number" name="workshopId" placeholder="Workshop ID" required><br><br>
+    <button type="submit">Register</button>
+</form>
+
+<hr>
+
+<h2>My Registrations</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Workshop</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="reg : ${registrations}">
+        <td th:text="${reg.user.name}"></td>
+        <td th:text="${reg.workshop.title}"></td>
+        <td th:text="${reg.registrationDate}"></td>
+
+        <td>
+            <form th:action="@{/api/v1/registrations/{id}(id=${reg.id})}" method="post">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">Cancel</button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

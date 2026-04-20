@@ -20,4 +20,7 @@ public class WorkshopService {
     public List<Workshop> getAllWorkshops() {
         return workshopRepo.findAll();
     }
+    public void deleteWorkshop(Long id) {
+        workshopRepo.deleteById(id);
+    }
 }
